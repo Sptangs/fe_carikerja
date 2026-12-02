@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react'
+import { Suspense, useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ChevronDownIcon } from 'lucide-react'
 import { useAuth } from '../auth/useAuth'
+import PagePreloader from '../components/PagePreloader'
 import {
   IconBriefcase,
   IconBuilding,
@@ -252,7 +253,9 @@ export default function AdminLayout() {
         </header>
 
         <main id="main-content" className="flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-          <Outlet />
+          <Suspense fallback={<PagePreloader />}>
+            <Outlet />
+          </Suspense>
         </main>
 
         <footer className="border-t border-[#e3ddcf] px-4 py-6 sm:px-6 lg:px-10">

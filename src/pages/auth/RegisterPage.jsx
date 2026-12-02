@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
 import FullPageLoader from '../../components/FullPageLoader'
 import TextField from '../../components/TextField'
 import { authErrorMessage } from '../../auth/errors'
-import { roleHome } from '../../auth/roles'
+import { roleRedirect } from '../../auth/roles'
 import { useAuth } from '../../auth/useAuth'
 import { useForm } from '../../hooks/useForm'
 import AuthShell from './AuthShell'
@@ -108,9 +108,7 @@ export default function RegisterPage() {
   if (restoring) return <FullPageLoader label="Memeriksa sesi..." />
 
   if (user) {
-    const from = location.state?.from?.pathname
-    const target = from && from !== '/login' && from !== '/register' ? from : roleHome(user.role)
-    return <Navigate to={target} replace />
+    return <Navigate to={roleRedirect(user.role, location.state?.from?.pathname)} replace />
   }
 
   const hasFieldErrors = Object.keys(form.errors).length > 0

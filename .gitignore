@@ -24,7 +24,7 @@ blob-report
 
 # Generated documentation
 /docs/frontend.md
-/docs/
+/docs/php artisan config:clear
 docs/
 
 # Environment & secrets (jangan pernah di-commit)

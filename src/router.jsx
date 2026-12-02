@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import RequireRole from './auth/RequireRole'
+import ApiPagePreloader from './components/ApiPagePreloader'
+import PagePreloader from './components/PagePreloader'
 
 const PublicLayout = lazy(() => import('./layouts/PublicLayout'))
 const AppLayout = lazy(() => import('./layouts/AppLayout'))
@@ -22,8 +24,6 @@ const CompanyJobFormPage = lazy(() => import('./pages/company/JobFormPage'))
 const ApplicantsPage = lazy(() => import('./pages/company/ApplicantsPage'))
 const AdminDashboardPage = lazy(() => import('./pages/admin/DashboardPage'))
 const UserListPage = lazy(() => import('./pages/admin/UserListPage'))
-const UserCreatePage = lazy(() => import('./pages/admin/UserCreatePage'))
-const UserDetailPage = lazy(() => import('./pages/admin/UserDetailPage'))
 const CompanyListPage = lazy(() => import('./pages/admin/CompanyListPage'))
 const CompanyDetailPage = lazy(() => import('./pages/admin/CompanyDetailPage'))
 const AdminJobListPage = lazy(() => import('./pages/admin/JobListPage'))
@@ -32,27 +32,10 @@ const ApplicationListPage = lazy(() => import('./pages/admin/ApplicationListPage
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const ForbiddenPage = lazy(() => import('./pages/ForbiddenPage'))
 
-function RouteLoadingFallback() {
-  return (
-    <main
-      className="grid min-h-svh place-items-center bg-[#f3efe4] px-4 text-[#10251f]"
-      aria-busy="true"
-    >
-      <div role="status" aria-live="polite" className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="h-5 w-5 animate-spin rounded-full border-2 border-[#e3ddcf] border-t-[#e8623a] motion-reduce:animate-none"
-        />
-        <span className="text-sm font-medium">Memuat halaman...</span>
-      </div>
-    </main>
-  )
-}
-
 export default function AppRouter() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<RouteLoadingFallback />}>
+      <Suspense fallback={<PagePreloader fullScreen />}>
         <Routes>
           <Route element={<PublicLayout />}>
             <Route path="/" element={<LandingPage />} />
@@ -102,8 +85,6 @@ export default function AppRouter() {
         >
           <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
           <Route path="/admin/users" element={<UserListPage />} />
-          <Route path="/admin/users/new" element={<UserCreatePage />} />
-          <Route path="/admin/users/:id" element={<UserDetailPage />} />
           <Route path="/admin/companies" element={<CompanyListPage />} />
           <Route path="/admin/companies/:id" element={<CompanyDetailPage />} />
           <Route path="/admin/jobs" element={<AdminJobListPage />} />
@@ -112,6 +93,7 @@ export default function AppRouter() {
         </Route>
         </Routes>
       </Suspense>
+      <ApiPagePreloader />
     </BrowserRouter>
   )
 }

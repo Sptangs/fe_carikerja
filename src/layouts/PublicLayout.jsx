@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import PagePreloader from '../components/PagePreloader'
 import { IconArrowUpRight, IconClose, IconLogout, IconMenu } from '../components/icons'
 
 const NAV_ITEMS = [
@@ -141,7 +142,9 @@ export default function PublicLayout() {
       </header>
 
       <main id="main-content" className="flex-1">
-        <Outlet />
+        <Suspense fallback={<PagePreloader />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="border-t border-[#e3ddcf] bg-[#0f2a23] text-[#f3efe4]">

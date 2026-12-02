@@ -97,13 +97,6 @@ export default function DashboardPage() {
           >
             Kelola pengguna
           </Button>
-          <Button
-            render={<Link to="/admin/users/new" />}
-            variant="outline"
-            className="min-h-11 rounded-full border-[#e3ddcf] bg-white px-6 font-semibold text-[#0f2a23] hover:border-[#0f2a23]/30 hover:text-[#0f2a23]"
-          >
-            Buat pengguna baru
-          </Button>
         </div>
       </section>
     </div>

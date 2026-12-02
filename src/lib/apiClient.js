@@ -12,11 +12,12 @@ export class ApiError extends Error {
 }
 
 export async function apiClient(path, options = {}) {
-  const { method = 'GET', body, headers = {}, raw = false } = options
+  const { method = 'GET', body, headers = {}, raw = false, signal } = options
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData
 
   const response = await fetch(`${BASE_URL}${path}`, {
     method,
+    signal,
     headers: {
       Accept: 'application/json',
       ...(isFormData ? {} : { 'Content-Type': 'application/json' }),

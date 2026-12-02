@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import PagePreloader from '../components/PagePreloader'
 import {
   IconClose,
   IconDashboard,
@@ -230,7 +231,9 @@ export default function JobSeekerLayout() {
       </header>
 
       <main id="main-content" className="flex-1">
-        <Outlet />
+        <Suspense fallback={<PagePreloader />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="border-t border-[#e3ddcf] bg-[#0f2a23] text-[#f3efe4]">

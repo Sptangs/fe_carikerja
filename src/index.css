@@ -73,10 +73,24 @@ body {
   animation: public-float 7s ease-in-out infinite;
 }
 
+@keyframes page-preloader-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.page-preloader-bar {
+  animation: page-preloader-slide 1.1s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .auth-rise,
   .public-rise,
-  .public-float {
+  .public-float,
+  .page-preloader-bar {
     animation: none;
   }
 }

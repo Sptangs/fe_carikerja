@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ROLE_LABELS } from '../../auth/roles'
 import EmptyState from '../../components/EmptyState'
 import ErrorAlert from '../../components/ErrorAlert'
@@ -132,14 +132,6 @@ export default function UserListPage() {
       <PageHeader
         title="Daftar pengguna"
         description="Cari berdasarkan nama atau email, lalu filter berdasarkan role."
-        actions={
-          <Button
-            render={<Link to="/admin/users/new" />}
-            className="min-h-11 rounded-full bg-[#0f2a23] px-5 font-semibold text-[#f3efe4] hover:bg-[#173b31]"
-          >
-            Buat pengguna baru
-          </Button>
-        }
       />
 
       {flash ? (
@@ -245,9 +237,7 @@ export default function UserListPage() {
                   <TableHead className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a857f]">
                     Role
                   </TableHead>
-                  <TableHead className="text-right text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7a857f]">
-                    Aksi
-                  </TableHead>
+
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -257,15 +247,6 @@ export default function UserListPage() {
                     <TableCell className="text-[#4b5b55]">{user.email}</TableCell>
                     <TableCell>
                       <RoleBadge role={user.role} />
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button
-                        render={<Link to={`/admin/users/${user.id}`} />}
-                        variant="outline"
-                        className="min-h-11 rounded-full border-[#e3ddcf] bg-white px-4 font-semibold text-[#0f2a23] hover:border-[#0f2a23]/30 hover:text-[#0f2a23]"
-                      >
-                        Detail
-                      </Button>
                     </TableCell>
                   </TableRow>
                 ))}

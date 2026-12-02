@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Swal from 'sweetalert2'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import FormField from '../../components/FormField'
 import TextField from '../../components/TextField'
@@ -81,7 +82,9 @@ export default function ProfilePage() {
     },
     validate,
     onSubmit: async (formValues) => {
+      setSuccess(null)
       const body = new FormData()
+      body.append('_method', 'PUT')
       body.append('name', formValues.name.trim())
       body.append('email', formValues.email.trim())
       body.append('phone', formValues.phone?.trim() ?? '')
@@ -90,11 +93,16 @@ export default function ProfilePage() {
       if (formValues.cv) body.append('cv', formValues.cv)
 
       const payload = await apiClient('/api/job-seeker/profile', {
-        method: 'PUT',
+        method: 'POST',
         body,
       })
 
-      setSuccess(payload?.message ?? 'Profil berhasil diperbarui.')
+      await Swal.fire({
+        icon: 'success',
+        title: 'Berhasil',
+        text: payload?.message ?? 'Profil berhasil diperbarui.',
+        confirmButtonColor: '#0f2a23',
+      })
       setHasCvOverride(Boolean(payload?.data?.has_cv))
       setValue('cv', null)
       setFileError(null)

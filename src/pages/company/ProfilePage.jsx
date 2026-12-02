@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import Swal from "sweetalert2";
 import FormField from "../../components/FormField";
 import TextField from "../../components/TextField";
-import { IconCheck } from "../../components/icons";
 import { useAuth } from "../../auth/useAuth";
 import useApi from "../../hooks/useApi";
 import useForm from "../../hooks/useForm";
@@ -40,7 +40,6 @@ function validate(values) {
 export default function ProfilePage() {
   const { refreshUser } = useAuth();
   const { data, loading, error, refetch } = useApi("/api/company/profile");
-  const [success, setSuccess] = useState(null);
 
   const {
     values,
@@ -60,7 +59,6 @@ export default function ProfilePage() {
     },
     validate,
     onSubmit: async (formValues) => {
-      setSuccess(null);
       const payload = await apiClient("/api/company/profile", {
         method: "PUT",
         body: {
@@ -71,7 +69,12 @@ export default function ProfilePage() {
           address: formValues.address?.trim() ?? "",
         },
       });
-      setSuccess(payload?.message ?? "Profil perusahaan berhasil diperbarui.");
+      await Swal.fire({
+        icon: "success",
+        title: "Berhasil",
+        text: payload?.message ?? "Profil perusahaan berhasil diperbarui.",
+        confirmButtonColor: "#0f2a23",
+      });
       await Promise.allSettled([refetch(), refreshUser()]);
       return payload;
     },
@@ -234,16 +237,6 @@ export default function ProfilePage() {
             }`}
           />
         </FormField>
-
-        {success ? (
-          <p
-            role="status"
-            className="flex items-start gap-2 rounded-xl border border-[#9dc36b]/45 bg-[#9dc36b]/15 px-4 py-3 text-sm font-medium text-[#0f2a23]"
-          >
-            <IconCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            {success}
-          </p>
-        ) : null}
 
         <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#ece7db] pt-5">
           <button

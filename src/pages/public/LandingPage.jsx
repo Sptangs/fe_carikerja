@@ -486,10 +486,10 @@ export default function LandingPage() {
               <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#10251f] sm:text-4xl">
                 Proses karier yang terasa lebih terarah.
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#4b5b55] sm:text-base">
-                CariKerja mempertemukan kebutuhan pencari kerja dan perusahaan lewat alur yang
-                mudah dipahami. Setiap orang mendapat ruang kerja yang sesuai dengan perannya.
-              </p>
+<p className="mt-4 max-w-xl font-sans text-sm leading-relaxed ">
+  CariKerja mempertemukan kebutuhan pencari kerja dan perusahaan lewat alur yang
+  mudah dipahami. Setiap orang mendapat ruang kerja yang sesuai dengan perannya.
+</p>
             </Reveal>
 
             <motion.div
