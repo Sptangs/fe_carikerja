@@ -61,7 +61,7 @@ export default function ApplicantsPage() {
     setActionSuccess(null)
     try {
       const payload = await apiClient(
-        `/api/company/applications/${statusTarget.id}/status`,
+        `/api/company/applications/${statusTarget.application.id}/status`,
         {
           method: 'PATCH',
           body: { status: statusTarget.nextStatus },
